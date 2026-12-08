@@ -10,20 +10,26 @@
 <div id="app">
   <aside id="side">
     <div id="side-head">
-      <input id="q" type="search" placeholder="検索  ⌘K" aria-label="セッションを検索">
+      <input id="q" type="search" placeholder="名前・フォルダ・出力を検索  ⌘K" aria-label="セッションを検索">
       <button id="new" title="新規 ⌘N">＋</button>
     </div>
     <ul id="list" role="listbox" aria-label="セッション一覧"></ul>
-    <div id="side-foot">デーモン: <span id="dstat">…</span></div>
+    <button id="arch-toggle" hidden aria-expanded="false">アーカイブ</button>
+    <ul id="arch" role="listbox" aria-label="アーカイブ" hidden></ul>
+    <div id="side-foot"><span>デーモン: <span id="dstat">…</span></span><button id="open-settings" title="設定" aria-label="設定">⚙ 設定</button></div>
   </aside>
   <main id="center">
-    <div id="bar"><span id="cur-name">セッションを選んでください</span><span id="cur-cwd"></span></div>
+    <div id="bar">
+      <span id="cur-name">セッションを選んでください</span><span id="cur-cwd"></span>
+      <span id="resume-hint" hidden></span>
+      <span id="bar-actions"><button id="resume" hidden>↻ 再開</button></span>
+    </div>
     <div id="term"></div>
     <div id="empty">左の一覧から選ぶか、「＋」で新しいセッションを作成します。<br>ウィンドウを閉じても、セッションは裏で動き続けます。</div>
   </main>
-  <aside id="right">
-    <h2>成果物</h2>
-    <p class="hint">出力に出たURLや、作業フォルダで作られたファイルをここに表示します。<br>(フェーズ3で実装予定)</p>
+  <aside id="right" aria-label="Project">
+    <h2>Project</h2>
+    <div id="art"><p class="hint">セッションを選ぶと、ここに、そのセッションで動いているページと、作られたファイルが出ます。</p></div>
   </aside>
 </div>
 
@@ -37,6 +43,21 @@
     <label for="f-cmd">最初に実行するコマンド(任意)</label>
     <input id="f-cmd" placeholder="例: npm run dev">
     <div class="row"><button type="button" id="cancel">キャンセル</button><button class="primary" id="create">作成</button></div>
+  </form>
+</dialog>
+<dialog id="settings">
+  <form id="sform" method="dialog">
+    <h3>設定</h3>
+    <label class="chk"><input type="checkbox" id="s-on"> 出力ログに保存する前に、除外ルールに一致した部分を [REDACTED] に置き換える</label>
+    <label for="s-rules">除外ルール(正規表現。1行に1つ)</label>
+    <textarea id="s-rules" rows="8" spellcheck="false" aria-describedby="s-help"></textarea>
+    <p id="s-help" class="hint">対象は、ディスクに保存されるログと、再開のときに入力する「前回の最後のコマンド」だけです。いま見ている画面の表示は変わりません。パスワードやキーの形はさまざまなので、完全には防げません。</p>
+    <div class="grid2">
+      <div><label for="s-scroll">画面に残す行数(スクロール)</label><input id="s-scroll" type="number" min="100" max="100000" step="100"></div>
+      <div><label for="s-log">ログの最大サイズ(MB / セッションごと)</label><input id="s-log" type="number" min="1" max="10240"></div>
+    </div>
+    <p id="s-err" class="serr" role="alert" hidden></p>
+    <div class="row"><button type="button" id="s-default">既定のルールに戻す</button><button type="button" id="s-cancel">キャンセル</button><button class="primary" id="s-save">保存</button></div>
   </form>
 </dialog>
 <div id="toast" role="status"></div>

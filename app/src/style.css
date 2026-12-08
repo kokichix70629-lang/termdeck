@@ -4,7 +4,7 @@ html, body { height:100%; margin:0; background:var(--bg); color:var(--text); fon
 #app { display:grid; grid-template-columns:260px 1fr 240px; height:100%; }
 aside { background:var(--panel); display:flex; flex-direction:column; min-height:0; }
 #side { border-right:1px solid var(--line); }
-#right { border-left:1px solid var(--line); padding:16px; }
+#right { border-left:1px solid var(--line); padding:16px; overflow:auto; min-width:0; }
 #right h2 { font-size:12px; color:var(--sub); font-weight:600; margin:0 0 8px; letter-spacing:.05em; }
 .hint { color:var(--sub); font-size:12px; }
 #side-head { display:flex; gap:6px; padding:12px; border-bottom:1px solid var(--line); }
@@ -14,7 +14,7 @@ button:hover { border-color:var(--acc); }
 button.primary { background:var(--acc); border-color:var(--acc); color:#fff; font-weight:600; }
 button:focus-visible, input:focus-visible, li:focus-visible { outline:2px solid var(--acc); outline-offset:-2px; }
 #list { list-style:none; margin:0; padding:6px; overflow:auto; flex:1; }
-#list li { display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:8px; cursor:pointer; }
+#list li { position:relative; display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:8px; cursor:pointer; }
 #list li:hover { background:#1b1f27; }
 #list li.sel { background:#222a3b; }
 .dot { width:8px; height:8px; border-radius:50%; background:var(--off); flex:none; }
@@ -25,7 +25,25 @@ button:focus-visible, input:focus-visible, li:focus-visible { outline:2px solid 
 .x { opacity:0; padding:0 6px; border:none; background:none; color:var(--sub); }
 li:hover .x, li:focus-within .x { opacity:1; }
 .x:hover { color:var(--danger); }
-#side-foot { padding:8px 12px; border-top:1px solid var(--line); color:var(--sub); font-size:11px; }
+#bar-actions { margin-left:auto; display:flex; gap:8px; }
+#bar-actions button { padding:3px 12px; }
+.sub { display:block; color:var(--sub); font-size:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.nm .namein { font:inherit; font-weight:600; width:100%; padding:1px 6px; }
+/* ボタンは、名前の上に重ねて出す(普段は場所を取らないので、名前が最後まで読める) */
+.acts { position:absolute; right:6px; top:50%; transform:translateY(-50%); display:flex; gap:2px; padding:2px 2px 2px 12px; border-radius:8px; background:inherit; opacity:0; pointer-events:none; }
+li:hover .acts, li:focus-within .acts { opacity:1; pointer-events:auto; }
+.acts button { background:none; border:none; color:var(--sub); padding:2px 5px; font-size:13px; line-height:1; border-radius:6px; }
+.acts button:hover { color:var(--text); background:#232834; border-color:transparent; }
+.acts .on { color:#f5b84b; opacity:1; }
+.acts .del:hover { color:var(--danger); }
+li.dormant .nm b { color:#aeb4c2; }
+li.pinned .pinmark { color:#f5b84b; margin-right:4px; }
+#arch-toggle { margin:0 10px 6px; font-size:12px; color:var(--sub); background:none; border:none; text-align:left; padding:6px 4px; }
+#arch { list-style:none; margin:0; padding:0 6px 6px; max-height:30%; overflow:auto; }
+#arch li { position:relative; display:flex; align-items:center; gap:8px; padding:6px 10px; border-radius:8px; cursor:pointer; opacity:.75; }
+#arch li:hover { background:#1b1f27; opacity:1; }
+.hit { font-size:10px; color:var(--acc); border:1px solid var(--acc); border-radius:99px; padding:0 6px; margin-left:6px; }
+#side-foot { display:flex; justify-content:space-between; align-items:center; padding:8px 12px; border-top:1px solid var(--line); color:var(--sub); font-size:11px; }
 #center { display:flex; flex-direction:column; min-width:0; min-height:0; position:relative; }
 #bar { display:flex; gap:12px; align-items:baseline; padding:10px 16px; border-bottom:1px solid var(--line); background:var(--panel); }
 #cur-name { font-weight:600; }
@@ -42,3 +60,62 @@ label { display:block; color:var(--sub); font-size:12px; margin:12px 0 4px; }
 #toast.show { opacity:1; } #toast.err { border-color:var(--danger); }
 @media (max-width:980px) { #app { grid-template-columns:230px 1fr; } #right { display:none; } }
 @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+
+/* つかんで並べ替え */
+.grip { color:#3b4252; font-size:11px; letter-spacing:-2px; cursor:grab; user-select:none; flex:none; width:10px; opacity:0; }
+li:hover .grip, li.sel .grip { opacity:1; }
+#list li { touch-action:none; }
+#list li.shifting { transition: transform .16s ease; }
+#list li.dragging { position:relative; z-index:5; background:#262d40; box-shadow:0 8px 22px rgba(0,0,0,.45); transition:none; cursor:grabbing; }
+#list li.dragging.dropping { box-shadow:0 1px 4px rgba(0,0,0,.2); }
+body.is-dragging, body.is-dragging * { cursor:grabbing !important; user-select:none !important; }
+@media (prefers-reduced-motion: reduce) { #list li.shifting { transition:none; } }
+
+/* Project パネル */
+#art h3 { font-size:11px; color:var(--sub); font-weight:600; letter-spacing:.06em; margin:18px 0 6px; display:flex; align-items:center; gap:6px; }
+#art h3:first-child { margin-top:2px; }
+#art h3 .n { background:#262b36; color:var(--sub); border-radius:99px; padding:0 7px; font-size:11px; letter-spacing:0; }
+#art .none { color:var(--sub); font-size:12.5px; margin:2px 0 0; }
+#art ul { list-style:none; margin:0; padding:0; }
+#art li { display:flex; align-items:center; gap:8px; padding:6px 8px; border-radius:8px; cursor:pointer; min-width:0; }
+#art li:hover, #art li:focus-within { background:#1b1f27; }
+#art .url .u { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:13px; color:#9db8ff; }
+#art .url.down .u { color:var(--sub); }
+#art .url .st { font-size:11px; color:var(--sub); flex:none; }
+#art .file .tag { font-size:10.5px; flex:none; padding:0 6px; border-radius:99px; border:1px solid var(--line); color:var(--sub); }
+#art .file .tag.new { color:#3ecf8e; border-color:#245a43; }
+#art .file .tag.mod { color:#f5b84b; border-color:#5a4a24; }
+#art .file .f { flex:1; min-width:0; display:flex; flex-direction:column; }
+#art .file .nm2 { font-size:13px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#art .file .meta { font-size:11px; color:var(--sub); display:flex; gap:6px; min-width:0; }
+#art .file .meta .dir { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
+#art .file .meta .when { flex:none; white-space:nowrap; }
+#art li.file { position:relative; }
+#art .file .go { position:absolute; right:6px; top:50%; transform:translateY(-50%); background:inherit; border:none; color:var(--sub); font-size:12px; padding:3px 8px 3px 14px; border-radius:6px; opacity:0; pointer-events:none; }
+#art li:hover .go, #art li:focus-within .go { opacity:1; pointer-events:auto; }
+#art .file .go:hover { color:var(--text); background:#232834; }
+#art .more { color:var(--sub); font-size:11.5px; margin:6px 8px 0; }
+
+/* 設定 */
+#side-foot button { background:none; border:1px solid transparent; color:var(--sub); font-size:11px; padding:2px 8px; border-radius:6px; cursor:pointer; }
+#side-foot button:hover, #side-foot button:focus-visible { color:var(--text); border-color:var(--line); }
+#settings { width:min(620px,94vw); }
+#settings textarea { width:100%; box-sizing:border-box; background:#0b0d11; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:8px; font:12px/1.5 ui-monospace,Menlo,monospace; resize:vertical; }
+#settings input[type=number] { width:100%; box-sizing:border-box; }
+#settings label.chk { display:flex; gap:8px; align-items:flex-start; color:var(--text); font-size:13px; margin-top:10px; }
+#settings .hint { color:var(--sub); font-size:11.5px; line-height:1.6; margin:6px 0 0; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.serr { color:#ff8e8e; font-size:12px; margin:10px 0 0; white-space:pre-wrap; }
+/* 休止中の「再開すると…」 */
+#resume-hint { color:var(--sub); font-size:12px; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#resume-hint code { color:var(--text); font-family:ui-monospace,Menlo,monospace; background:#161a23; padding:1px 6px; border-radius:5px; }
+
+/* 上のバー: 名前・ボタンは折り返さない。休止中の「再開すると…」は2行目に、全幅で出す */
+#bar { flex-wrap:wrap; row-gap:4px; }
+#cur-name { white-space:nowrap; flex:none; }
+#cur-cwd { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#bar-actions { flex:none; }
+#resume { white-space:nowrap; }
+#resume-hint { order:9; flex:0 0 100%; white-space:normal; overflow:visible; text-overflow:clip; line-height:1.6; }
+/* 設定: チェックボックスは、文章のすぐ左に */
+#settings label.chk input { width:auto; flex:none; margin:3px 0 0; }

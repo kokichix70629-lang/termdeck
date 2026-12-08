@@ -1,4 +1,5 @@
 mod artifacts;
+mod autostart;
 mod client;
 mod config;
 mod proto;
@@ -21,6 +22,7 @@ fn usage(prog: &str) {
          \x20 {p} rm <名前|ID>                  削除(保存ログも消えます)\n\
          \x20 {p} kill <名前|ID>                プロセスを終了(履歴は残ります)\n\
          \x20 {p} search <文字>                 名前・フォルダ・出力ログから探す\n\
+         \x20 {p} autostart on|off|status       ログイン時にデーモンを自動で起動(launchd)\n\
          \x20 {p} serve                         デーモンを起動(通常は自動)",
         p = prog
     );
@@ -131,6 +133,7 @@ fn run(a: &[String], prog: &str) -> Result<(), String> {
                 o => Err(format!("想定外の応答: {o:?}")),
             }
         }
+        Some("autostart") => autostart::run(a.get(1)),
         Some("help") | Some("-h") | Some("--help") => { usage(prog); Ok(()) }
         Some(other) => { usage(prog); Err(format!("不明なコマンド: {other}")) }
     }

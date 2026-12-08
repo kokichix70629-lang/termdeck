@@ -6,3 +6,5 @@ dist/
 *.log
 .env
 .env.*
+**/binaries/termd-*
+dist-release/

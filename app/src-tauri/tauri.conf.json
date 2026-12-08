@@ -10,8 +10,33 @@
     "beforeBuildCommand": "npm run build:web"
   },
   "app": {
-    "windows": [{ "label": "main", "title": "TermDeck", "width": 1280, "height": 800, "minWidth": 720, "minHeight": 420 }],
-    "security": { "csp": null }
+    "windows": [
+      {
+        "label": "main",
+        "title": "TermDeck",
+        "width": 1280,
+        "height": 800,
+        "minWidth": 720,
+        "minHeight": 420
+      }
+    ],
+    "security": {
+      "csp": null
+    }
   },
-  "bundle": { "active": true, "targets": ["app"], "icon": ["icons/icon.png"] }
+  "bundle": {
+    "active": true,
+    "targets": [
+      "app"
+    ],
+    "icon": [
+      "icons/icon.png"
+    ],
+    "externalBin": [
+      "binaries/termd"
+    ],
+    "category": "public.app-category.developer-tools",
+    "shortDescription": "閉じても消えない、ターミナルのセッション管理",
+    "copyright": "MIT License"
+  }
 }

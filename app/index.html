@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TermDeck</title>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<div id="app">
+  <aside id="side">
+    <div id="side-head">
+      <input id="q" type="search" placeholder="検索  ⌘K" aria-label="セッションを検索">
+      <button id="new" title="新規 ⌘N">＋</button>
+    </div>
+    <ul id="list" role="listbox" aria-label="セッション一覧"></ul>
+    <div id="side-foot">デーモン: <span id="dstat">…</span></div>
+  </aside>
+  <main id="center">
+    <div id="bar"><span id="cur-name">セッションを選んでください</span><span id="cur-cwd"></span></div>
+    <div id="term"></div>
+    <div id="empty">左の一覧から選ぶか、「＋」で新しいセッションを作成します。<br>ウィンドウを閉じても、セッションは裏で動き続けます。</div>
+  </main>
+  <aside id="right">
+    <h2>成果物</h2>
+    <p class="hint">出力に出たURLや、作業フォルダで作られたファイルをここに表示します。<br>(フェーズ3で実装予定)</p>
+  </aside>
+</div>
+
+<dialog id="dlg">
+  <form id="form" method="dialog">
+    <h3>新しいセッション</h3>
+    <label for="f-name">名前(空欄なら自動)</label>
+    <input id="f-name" placeholder="例: ショップサイト">
+    <label for="f-cwd">作業フォルダ</label>
+    <input id="f-cwd" placeholder="~/my-site" value="~">
+    <label for="f-cmd">最初に実行するコマンド(任意)</label>
+    <input id="f-cmd" placeholder="例: npm run dev">
+    <div class="row"><button type="button" id="cancel">キャンセル</button><button class="primary" id="create">作成</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status"></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

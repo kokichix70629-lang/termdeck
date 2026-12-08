@@ -1,0 +1,8 @@
+# ビルド生成物・依存
+target/
+node_modules/
+dist/
+.DS_Store
+*.log
+.env
+.env.*
